@@ -1,0 +1,16 @@
+{
+  "nome": "Marca Exemplo",
+  "perfil": "@perfil",
+  "cabecalho": "Marca · Descrição curta",
+  "fontes": { "titulo": "Montserrat 600, tracking -0.03em", "texto": "Inter 300/400" },
+  "cores_fixas": { "texto_claro": "#F7F4F0", "texto_escuro": "#1A1A1A" },
+  "paleta_do_post": ["#1F2A33", "#3C5568", "#8AA0AE", "#E0703A", "#F3EFEA"],
+  "material": "vidro fosco em pílulas pequenas; nunca painel grande",
+  "foto": "fotografia editorial na temperatura da paleta do post, sem texto embutido",
+  "regras": [
+    "sem numeração de página",
+    "capa limpa",
+    "chamada só na última tela"
+  ],
+  "post_de_referencia": "caminho para as telas do último carrossel aprovado"
+}

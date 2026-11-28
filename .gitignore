@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+brand.json
+brand.*.json
+!brand.example.json
+_camada_*.html
+_overlay_faixa.png
+_fundo_faixa.png
+desktop.ini
