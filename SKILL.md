@@ -1,9 +1,29 @@
 ---
 name: carrossel-studio
-description: Cria carrosséis de Instagram (4:5, 1080×1350) com linguagem visual fixa e layout variado, continuidade entre telas (uma imagem ou elemento que atravessa a divisa de uma tela para a outra) e cards em vídeo, sem sobrecarregar. Use quando pedirem carrossel, post em várias telas, "efeito de continuidade", "imagem que passa para a próxima tela", "card com vídeo no carrossel", ou "propor layouts" para um post. Gera as telas em HTML e renderiza em PNG/MP4 com Chrome headless e ffmpeg, sem Canva.
+description: Do Pinterest ao post pronto. Mantém um banco de referências visuais (capta os pins novos das pastas autorizadas do Pinterest, mede, organiza a análise e a síntese em texto) e cria carrosséis de Instagram (4:5, 1080×1350) a partir dessa síntese, com linguagem fixa e layout variado, continuidade entre telas, cards em vídeo e checagem automática de qualidade. Use quando pedirem "atualize o banco de imagens", "referências do Pinterest", carrossel, post em várias telas, "efeito de continuidade", "card com vídeo no carrossel" ou "propor layouts". Gera as telas em HTML e renderiza em PNG/MP4 com Chrome headless e ffmpeg, sem Canva.
 ---
 
 # Carrossel Studio
+
+A skill tem **dois modos**, ligados pelo banco de referências:
+
+| Modo | Quando | O que faz |
+| --- | --- | --- |
+| **A. Banco de referências** | "Atualize o banco de imagens", "pegue as referências novas do Pinterest" | Capta os pins novos das pastas autorizadas, mede, lista o que falta analisar e, se este agente for o analista, escreve fichas e síntese. Ver `references/referencias.md`. |
+| **B. Criar carrossel** | "faça um carrossel/post sobre…" | Confere o banco, lê a síntese, propõe 4 layouts, monta, renderiza, roda o QA e mostra a prévia. |
+
+Os dois modos usam o `brand.json` da marca: `referencias.config` (config do banco) e `referencias.sintese`.
+
+## Modo A — Banco de referências
+
+Siga `references/referencias.md`. Resumo:
+
+1. `python scripts/pinterest_sync.py --config <config> --gerar-extrator` e rode o resultado na página de cada pasta autorizada, no navegador já logado pelo usuário. Ele só aceita as pastas de `boards_permitidos` e devolve só pins novos.
+2. Junte as saídas num `.txt` e rode `--importar <lista.txt>`: baixa os novos, mede e atualiza `PENDENTES.txt`.
+3. Análise: se o projeto define outro agente como analista, pare aqui e informe quantas imagens estão pendentes. Se este agente for o analista (ou o usuário pedir), escreva as fichas e a seção do lote na síntese nos formatos de `references/referencias.md`, seguindo o contexto de análise da marca, e rode `--pendentes` para confirmar que zerou.
+4. Responda em uma ou duas linhas: quantas novas, quantas pendentes, onde está o resultado.
+
+## Modo B — Criar carrossel
 
 Monta carrosséis como **uma faixa contínua** (strip) de N telas lado a lado. Tudo que cruza a divisa entre duas telas sai cortado no lugar certo, e o deslizar do Instagram reconstrói a imagem. Telas em vídeo são exportadas à parte, como MP4.
 
@@ -14,7 +34,8 @@ Monta carrosséis como **uma faixa contínua** (strip) de N telas lado a lado. T
 1. **Marca:** procure um `brand.json` ou `brand.<marca>.json` no projeto (formato em `brand.example.json`; pode ficar fora da pasta da skill, por exemplo na pasta acima). Se não houver, peça ao usuário: cores, fontes, cabeçalho, @ e um post anterior de referência. Não invente identidade.
 2. **Regras do projeto:** leia os guias do projeto (AGENTS.md, CLAUDE.md, diretrizes de marca). Eles prevalecem sobre esta skill.
 3. **Post anterior:** abra as telas do último carrossel publicado ou aprovado. A linguagem deve continuar a mesma; a sequência de layouts deve ser diferente.
-4. **Referências visuais:** se a marca tiver `referencias.sintese`, leia esse texto (o lote mais recente primeiro). **Não abra as imagens de referência**: abra só as fichas das que a síntese citar, e imagens apenas se o usuário pedir. No plano de layouts, diga qual referência inspira cada proposta. Referência orienta; não copie peças nem use as imagens no post.
+4. **Banco em dia?** Se a marca tiver `referencias.config`, rode `python scripts/pinterest_sync.py --config <config> --status`. Se houver pendentes de análise, ou captação mais nova que a última síntese, avise o usuário e pergunte se quer atualizar antes (Modo A). Não bloqueie: ele pode seguir com a síntese atual.
+5. **Referências visuais:** se a marca tiver `referencias.sintese`, leia esse texto (o lote mais recente primeiro). **Não abra as imagens de referência**: abra só as fichas das que a síntese citar, e imagens apenas se o usuário pedir. No plano de layouts, diga qual referência inspira cada proposta. Referência orienta; não copie peças nem use as imagens no post.
 
 ## Fluxo
 

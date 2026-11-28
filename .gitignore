@@ -3,6 +3,10 @@ __pycache__/
 brand.json
 brand.*.json
 !brand.example.json
+config.json
+pins_baixados.json
+manifesto.json
+pins-extraidos.txt
 _camada_*.html
 _overlay_faixa.png
 _fundo_faixa.png

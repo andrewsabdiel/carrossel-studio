@@ -1,0 +1,15 @@
+{
+  "_nota": "Config do banco de referências da marca. Guarde FORA do repositório (tem nomes de pastas e caminhos da marca).",
+  "inbox_dir": "C:\\caminho\\Referencias-Pinterest-entrada",
+  "out_dir": "C:\\caminho\\Referencias-Pinterest-auto",
+  "boards_permitidos": ["nome-da-pasta-1", "nome-da-pasta-2"],
+  "boards_registro": [
+    { "name": "nome-da-pasta-1", "url": "https://www.pinterest.com/USUARIO/nome-da-pasta-1/" }
+  ],
+  "contexto_analise": "C:\\caminho\\CONTEXTO-ANALISE-MARCA.md",
+  "max_por_execucao": 60,
+  "chave_vistos": "carrossel_studio_pins_vistos",
+  "describe": "none",
+  "gemini_model": "conferir o nome atual em ai.google.dev",
+  "prompt_gemini": "opcional: instrução curta para a descrição automática por API"
+}
