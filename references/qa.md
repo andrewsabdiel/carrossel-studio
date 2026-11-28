@@ -4,6 +4,8 @@ Marque o que foi **medido** e o que **não foi verificado**. Não chame de aprov
 
 ## Medido pelos scripts
 
+- [ ] `qa_check.py` sem ERRO: numeração, texto cortado, texto atravessando ou a menos de 80 px da divisa, texto fora da tela, contraste abaixo de 3:1 (texto grande) ou 4,5:1 (pequeno).
+- [ ] ALERTAS do `qa_check.py` revistos: margem < 60 px, título < 60 px, apoio < 28 px, contraste que cai em parte da foto, foto parecida com a de um post anterior. Alerta pode ser aceito, com motivo.
 - [ ] Cada tela tem exatamente 1080 × 1350 (o script avisa se não tiver).
 - [ ] Divisas de continuidade: o script mostra a diferença média entre a última coluna de uma tela e a primeira da próxima. Valor baixo = junção contínua. Valor alto numa divisa planejada = algo deslocou.
 - [ ] Vídeos: duração, resolução e codec conferidos com `ffprobe`.

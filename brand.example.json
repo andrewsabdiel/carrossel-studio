@@ -12,5 +12,11 @@
     "capa limpa",
     "chamada só na última tela"
   ],
-  "post_de_referencia": "caminho para as telas do último carrossel aprovado"
+  "post_de_referencia": "caminho para as telas do último carrossel aprovado",
+  "referencias": {
+    "sintese": "opcional: caminho de um resumo em texto das referências visuais (moodboard analisado)",
+    "fichas": "opcional: caminho das fichas por imagem",
+    "como_usar": "ler a síntese; abrir fichas e imagens só quando citadas"
+  },
+  "posts_anteriores": "opcional: pasta dos carrosséis anteriores (usada pelo qa_check.py para achar foto repetida)"
 }

@@ -11,9 +11,10 @@ Monta carrosséis como **uma faixa contínua** (strip) de N telas lado a lado. T
 
 ## Antes de começar
 
-1. **Marca:** procure um `brand.json` (formato em `brand.example.json`) no projeto. Se não houver, peça ao usuário: cores, fontes, cabeçalho, @ e um post anterior de referência. Não invente identidade.
+1. **Marca:** procure um `brand.json` ou `brand.<marca>.json` no projeto (formato em `brand.example.json`; pode ficar fora da pasta da skill, por exemplo na pasta acima). Se não houver, peça ao usuário: cores, fontes, cabeçalho, @ e um post anterior de referência. Não invente identidade.
 2. **Regras do projeto:** leia os guias do projeto (AGENTS.md, CLAUDE.md, diretrizes de marca). Eles prevalecem sobre esta skill.
 3. **Post anterior:** abra as telas do último carrossel publicado ou aprovado. A linguagem deve continuar a mesma; a sequência de layouts deve ser diferente.
+4. **Referências visuais:** se a marca tiver `referencias.sintese`, leia esse texto (o lote mais recente primeiro). **Não abra as imagens de referência**: abra só as fichas das que a síntese citar, e imagens apenas se o usuário pedir. No plano de layouts, diga qual referência inspira cada proposta. Referência orienta; não copie peças nem use as imagens no post.
 
 ## Fluxo
 
@@ -24,7 +25,7 @@ Monta carrosséis como **uma faixa contínua** (strip) de N telas lado a lado. T
 5. **Montagem:** copie `templates/strip-base.html`, aplique os tokens da marca e posicione os elementos em coordenadas da faixa (tela *i* começa em `x = (i-1) × 1080`).
 6. **Render:** `scripts/render_strip.py` gera a faixa, as telas PNG, a prévia e os overlays transparentes das telas de vídeo.
 7. **Vídeo:** `scripts/video_slide.py` gera o MP4 de cada tela de vídeo (foto com movimento lento + camada de texto).
-8. **QA:** siga `references/qa.md`. Mostre a prévia ao usuário e diga o que foi medido e o que não foi verificado.
+8. **QA:** rode `scripts/qa_check.py` primeiro (texto cortado, divisa, margens, corpo mínimo, contraste, numeração, foto repetida) e corrija os ERROS sem mudar a direção de arte. Só depois olhe a prévia, uma vez. Siga `references/qa.md`; mostre a prévia ao usuário e diga o que foi medido e o que não foi verificado.
 9. **Entrega:** telas finais, legenda em rascunho e um registro do post. **Nunca publique** sem autorização explícita.
 
 ## Comandos
@@ -32,7 +33,10 @@ Monta carrosséis como **uma faixa contínua** (strip) de N telas lado a lado. T
 ```
 python scripts/render_strip.py carrossel.html --slides 5 --out . [--video 3,5]
 python scripts/video_slide.py --bg fundo-03.png --overlay overlay-03.png --out tela-03_1080x1350.mp4 --dur 6
+python scripts/qa_check.py carrossel.html --slides 5 --brand ../brand.json
 ```
+
+`qa_check.py` aceita a faixa contínua (`.strip`) e telas empilhadas. Gera `qa-relatorio.md` na pasta das telas e sai com código 1 se houver erro. Use `data-qa-ignore` num elemento que deva ficar de fora (por exemplo, texto decorativo proposital).
 
 Para telas de vídeo, marque com `data-media` a foto e o degradê que fica sobre ela. Com `--video`, o render gera `fundo-0k.png` (só mídia, a camada que se move) e `overlay-0k.png` (texto e vidro, transparente). Passe sempre o `fundo`, nunca a tela pronta, senão o texto sai duplicado.
 
