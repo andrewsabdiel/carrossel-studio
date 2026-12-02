@@ -2,9 +2,21 @@
   "nome": "Marca Exemplo",
   "perfil": "@perfil",
   "cabecalho": "Marca · Descrição curta",
-  "fontes": { "titulo": "Montserrat 600, tracking -0.03em", "texto": "Inter 300/400" },
-  "cores_fixas": { "texto_claro": "#F7F4F0", "texto_escuro": "#1A1A1A" },
-  "paleta_do_post": ["#1F2A33", "#3C5568", "#8AA0AE", "#E0703A", "#F3EFEA"],
+  "fontes": {
+    "titulo": "Montserrat 600, tracking -0.03em",
+    "texto": "Inter 300/400"
+  },
+  "cores_fixas": {
+    "texto_claro": "#F7F4F0",
+    "texto_escuro": "#1A1A1A"
+  },
+  "paleta_do_post": [
+    "#1F2A33",
+    "#3C5568",
+    "#8AA0AE",
+    "#E0703A",
+    "#F3EFEA"
+  ],
   "material": "vidro fosco em pílulas pequenas; nunca painel grande",
   "foto": "fotografia editorial na temperatura da paleta do post, sem texto embutido",
   "regras": [
@@ -18,5 +30,7 @@
     "fichas": "opcional: caminho das fichas por imagem",
     "como_usar": "ler a síntese; abrir fichas e imagens só quando citadas"
   },
-  "posts_anteriores": "opcional: pasta dos carrosséis anteriores (usada pelo qa_check.py para achar foto repetida)"
+  "posts_anteriores": "opcional: pasta dos carrosséis anteriores (usada pelo qa_check.py para achar foto repetida)",
+  "entrega": "opcional: pasta onde o entregar.py copia as peças prontas (ex.: ../prontos)",
+  "video": "opcional: skill ou ferramenta de vídeo do projeto e regras (ex.: cortes em fade, sem efeitos pesados)"
 }

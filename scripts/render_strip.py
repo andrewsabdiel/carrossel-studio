@@ -12,6 +12,10 @@ Gera em --out:
   fundo-03.png ...           (com --video) só as mídias da tela: a camada que se move
 
 Marque com data-media tudo que deve se mover junto com a foto (foto, degradê sobre ela).
+
+--camadas-escala 2 gera fundo/overlay em 2x (2160x2700). Use quando o vídeo amplia a foto
+(zoom, respiração de câmera): ampliar uma camada de 1080 px deixa a imagem mole e reprova
+portões de resolução das ferramentas de vídeo. As telas PNG continuam em 1x.
 """
 import argparse
 import os
@@ -55,12 +59,13 @@ def find_chrome():
     sys.exit("Chrome/Chromium não encontrado. Defina a variável CHROME com o caminho do executável.")
 
 
-def shot(chrome, html_file, out, w, h, transparent=False):
+def shot(chrome, html_file, out, w, h, transparent=False, scale=1):
     out = pathlib.Path(out).resolve()
     if out.exists():
         out.unlink()
     args = [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-            "--force-device-scale-factor=1", f"--window-size={w},{h}",
+            "--no-first-run", "--disable-sync",
+            f"--force-device-scale-factor={scale}", f"--window-size={w},{h}",
             "--virtual-time-budget=10000", f"--screenshot={out}"]
     if transparent:
         args.append("--default-background-color=00000000")
@@ -69,9 +74,10 @@ def shot(chrome, html_file, out, w, h, transparent=False):
     if not out.exists():
         sys.exit(f"Falha ao renderizar {html_file}")
     im = Image.open(out)
-    if im.size != (w, h):
-        print(f"AVISO: {out.name} saiu {im.size}, esperado {(w, h)}; recortando.")
-        im.crop((0, 0, w, h)).save(out)
+    W, H = round(w * scale), round(h * scale)
+    if im.size != (W, H):
+        print(f"AVISO: {out.name} saiu {im.size}, esperado {(W, H)}; recortando.")
+        im.crop((0, 0, W, H)).save(out)
     return out
 
 
@@ -102,6 +108,8 @@ def main():
     ap.add_argument("--w", type=int, default=1080)
     ap.add_argument("--h", type=int, default=1350)
     ap.add_argument("--video", default="", help="telas de vídeo, ex.: 3,5")
+    ap.add_argument("--camadas-escala", type=float, default=1,
+                    help="escala das camadas fundo/overlay das telas de vídeo (ex.: 2)")
     a = ap.parse_args()
 
     chrome = find_chrome()
@@ -133,10 +141,12 @@ def main():
             for css, name, transp, mode in ((OVERLAY_CSS, "overlay", True, "RGBA"),
                                             (BACKGROUND_CSS, "fundo", False, "RGB")):
                 tmp.write_text(with_css(text, css), encoding="utf-8")
-                layer = shot(chrome, tmp, out / f"_{name}_faixa.png", W, a.h, transparent=transp)
+                sc = a.camadas_escala
+                layer = shot(chrome, tmp, out / f"_{name}_faixa.png", W, a.h, transparent=transp, scale=sc)
                 full = Image.open(layer).convert(mode)
                 for k in videos:
-                    full.crop(((k - 1) * a.w, 0, k * a.w, a.h)).save(out / f"{name}-{k:02d}.png")
+                    box = (round((k - 1) * a.w * sc), 0, round(k * a.w * sc), round(a.h * sc))
+                    full.crop(box).save(out / f"{name}-{k:02d}.png")
                 full.close()
                 layer.unlink()
         finally:

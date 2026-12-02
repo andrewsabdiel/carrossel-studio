@@ -9,6 +9,9 @@ Marque o que foi **medido** e o que **não foi verificado**. Não chame de aprov
 - [ ] Cada tela tem exatamente 1080 × 1350 (o script avisa se não tiver).
 - [ ] Divisas de continuidade: o script mostra a diferença média entre a última coluna de uma tela e a primeira da próxima. Valor baixo = junção contínua. Valor alto numa divisa planejada = algo deslocou.
 - [ ] Vídeos: duração, resolução e codec conferidos com `ffprobe`.
+- [ ] Vídeos em loop: `loop_check.py` OK (emenda do tamanho de quadros vizinhos); PNG da tela igual ao quadro 0.
+- [ ] Fotos: `fotos.py conferir fotos/fotos.json` sem ampliação e com origem registrada.
+- [ ] Montagem mista (`montar_final.py`): avisos lidos; a tela trocada não dependia de elemento fora da seção.
 
 ## Conferido no olho, na prévia
 

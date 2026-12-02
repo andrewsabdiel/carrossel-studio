@@ -31,12 +31,12 @@ Regras:
 
 ## Telas em vídeo
 
-- Tela de vídeo = foto ou cena em tela cheia + camada de texto. O texto entra com um fade curto; a foto tem movimento lento (zoom de 4–8%).
-- Duração de 5 a 8 s. Movimento discreto: o vídeo dá vida, não compete com a leitura.
-- Gere o overlay transparente da tela com `render_strip.py --video k` e o MP4 com `video_slide.py`.
-- O PNG da mesma tela serve de prévia estática e de reserva caso o vídeo não seja usado.
+- Tela de vídeo = foto ou cena em tela cheia + camada de texto. Duração de 5 a 8 s. Movimento discreto: o vídeo dá vida, não compete com a leitura.
+- **O Instagram repete o vídeo: o fim tem de emendar no começo.** Texto fixo desde o quadro 0, movimento que vai e volta, encode sem salto. Detalhes e números em `references/video.md`; confira com `loop_check.py`.
+- Camadas com `render_strip.py --video k --camadas-escala 2`; MP4 pela skill de vídeo do projeto ou por `video_slide.py --loop`.
+- O PNG da mesma tela é a capa estática e a reserva caso o vídeo não seja usado; deve ser igual ao quadro 0.
 - Para demonstrar um produto, use gravação real de tela, com aviso quando os dados forem fictícios. Não simule interface.
-- Confira as especificações atuais do Instagram para vídeo em carrossel (duração máxima, codec, proporção) antes de publicar. O script gera H.264, yuv420p, 30 fps, com faixa de áudio silenciosa.
+- Confira as especificações atuais do Instagram para vídeo em carrossel (duração máxima, codec, proporção) antes de publicar.
 
 ## Profundidade (tirar os elementos do mesmo plano)
 
